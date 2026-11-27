@@ -1,0 +1,4 @@
+diagnostic.log
+__pycache__/
+*.pyc
+VILauncher.exe
