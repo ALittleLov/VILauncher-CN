@@ -188,10 +188,10 @@ try {
         throw "Timed out at stage: $script:stage. Close the launcher; normal launch still works."
     }
     Log "PASS: Translation connected. Replaced nodes/attributes: $($res.count)."
-    Write-Host 'Keep this window open. Official updates still run. After an update or reload, close the app and run launch.cmd again.'
-    # The observer is page-local. No periodic debug connection or background service.
-    $app.WaitForExit()
-    Write-Host 'Launcher exited. If the official updater opened a new instance, close it and restart through launch.cmd.'
+    # The observer is page-local; the CDP socket is already disposed.
+    # Release only our process handle, not the independently launched app.
+    $app.Dispose()
+    Log 'Translation active. Closing the helper; official launcher continues independently.'
     exit 0
 } catch {
     Log "ERROR at [$script:stage]: $($_.Exception.Message)"
