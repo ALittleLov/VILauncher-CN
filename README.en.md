@@ -9,7 +9,7 @@ Unofficial, lightweight Simplified Chinese runtime localization for VILauncher.
 1. Download the original VILauncher and close all running instances.
 2. Download and extract this repository.
 3. Double-click `launch.cmd` as a standard user, not administrator. Select the official `VILauncher.exe`, not the installer; alternatively put the tool files alongside the portable executable.
-4. Wait for “Translation connected” and keep the command window open until the app exits.
+4. The command window closes automatically after successful localization; it stays open on failure to show the error.
 5. Official updates remain unchanged. If the UI returns to English after an update or full reload, close the app and run `launch.cmd` again.
 
 To restore English, close the app and launch the original EXE directly.
